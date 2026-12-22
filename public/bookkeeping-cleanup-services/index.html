@@ -28,13 +28,165 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Bookkeeping cleanup and QuickBooks catch-up","serviceType":"Bookkeeping cleanup","url":"https://www.infiniteaccountingservices.com/bookkeeping-cleanup-services/","provider":{"@id":"https://www.infiniteaccountingservices.com/#business"},"areaServed":{"@type":"Country","name":"United States"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a cleanup cost?","acceptedAnswer":{"@type":"Answer","text":"Every business is different. The fee depends on how many accounts and transactions you have and how far behind the books are. We quote the project after the review call, and the agreed fee is written in your engagement letter before any work begins."}},{"@type":"Question","name":"Do you work with businesses outside Illinois?","acceptedAnswer":{"@type":"Answer","text":"Yes. We work with clients across the United States by phone, text and email. Our office is in Orland Park, Illinois."}},{"@type":"Question","name":"Do you work in QuickBooks?","acceptedAnswer":{"@type":"Answer","text":"Yes. We clean up existing QuickBooks files and set up new ones. If you use different software, tell us what you have and we will talk through whether to keep it or move."}},{"@type":"Question","name":"How long does a cleanup take?","acceptedAnswer":{"@type":"Answer","text":"It depends on how many months are behind and the state of the records. On the review call we will give you a realistic timeframe for your situation before you commit to anything."}},{"@type":"Question","name":"What should I have ready for the review call?","acceptedAnswer":{"@type":"Answer","text":"Just a picture of where things stand: which accounts you have, roughly how far behind the books are, and what software you use. Disorganized records are fine — sorting them out is the job."}},{"@type":"Question","name":"What happens after the cleanup?","acceptedAnswer":{"@type":"Answer","text":"You receive books that are current and reconciled. Many clients then choose monthly bookkeeping to keep them that way; that is optional and quoted separately."}}]}</script>
   <style>
-    /* Cleanup landing page: the "does not include" list uses a cross instead of a tick. */
+    /* Ad landing page: shared header and footer stay, menus are hidden so visitors stay on this page. */
+    .lp .nav-desktop, .lp .menu-mobile, .lp .header-actions .btn-contact, .lp .footer-towns, .lp .site-footer nav, .lp .footer-hours .btn, .lp .footer-review {display:none !important}
+    .lp .grid-3 {display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .lp-hero {background:linear-gradient(160deg,#0b2f57 0%,#082340 70%); padding:36px 0 56px}
+    .lp-hero-grid {display:grid; gap:36px; align-items:start}
+    @media (min-width:1000px){ .lp-hero {padding:64px 0 80px} .lp-hero-grid {grid-template-columns:1fr 520px; gap:56px} .lp-hero-copy {padding-top:12px} }
+    .lp-who {display:flex; align-items:center; gap:16px; margin-bottom:22px}
+    .lp-avatar {width:84px; height:84px; border-radius:50%; object-fit:cover; object-position:center 18%; border:3px solid #fff; box-shadow:0 6px 20px rgba(0,0,0,.25); flex:none}
+    @media (min-width:1000px){ .lp-avatar {width:104px; height:104px} }
+    .lp-who-name {font-weight:700; color:#fff; margin:0; font-size:1.05rem}
+    .lp-who-role {margin:2px 0 0; color:rgba(255,255,255,.75); font-size:.9rem}
+    .lp-who-stars {display:flex; align-items:center; gap:2px; margin:6px 0 0; font-size:.85rem}
+    .lp-who-stars .icon {width:15px; height:15px; fill:#f4c542; stroke:#f4c542}
+    .lp-who-stars span {color:rgba(255,255,255,.8); margin-left:8px}
+    .lp-hero h1 {margin:10px 0 0; color:#fff}
+    .lp-hero .ticks li, .lp-hero .ticks span {color:#fff}
+    @media (max-width:999px){ .lp-hero .ticks {display:none} .lp-lead {font-size:1.05rem} }
+    .lp-lead {font-size:1.15rem; line-height:1.6; color:rgba(255,255,255,.88); margin:18px 0 0; max-width:40em}
+    .lp-hero .ticks {margin-top:22px}
+    .lp-call {margin:24px 0 0; color:rgba(255,255,255,.8)}
+    .lp-call a {color:#fff; font-weight:600; display:inline-flex; align-items:center; gap:6px}
+    .lp-call .icon {width:18px; height:18px}
+    .lp-cal {background:#fff; border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.35); overflow:hidden; color:#0b2f57; scroll-margin-top:90px}
+    .lp-cal-head {padding:22px 24px 6px; border-top:6px solid #1e8449}
+    .lp-cal-step {display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#1e8449; background:#e8f5ec; border-radius:99px; padding:4px 10px}
+    .lp-cal-head h2 {font-size:1.5rem; margin:10px 0 4px; color:#0b2f57}
+    .lp-cal-head p {margin:0; color:#4a5b6e; font-size:.95rem}
+    .lp-cal-foot {padding:0 24px 18px; font-size:.85rem; color:#4a5b6e; margin:0}
+    .lp-cal a, .lp-cal-foot a {color:#1d5fa8}
+    .lp-cal-foot {color:#4a5b6e}
+    .lp-stats {display:flex; flex-wrap:wrap; gap:14px; list-style:none; padding:0; margin:28px 0 0}
+    .lp-stats li {background:#f4f8fb; border-radius:14px; padding:14px 18px; min-width:120px}
+    .lp-stats strong {display:block; font-size:1.6rem; color:#0b2f57; font-family:"League Spartan", sans-serif}
+    .lp-stats span {font-size:.85rem; color:#4a5b6e}
+    .lp-final {background:#0b2f57; text-align:center; padding:72px 0}
+    .lp-final h2 {color:#fff; margin:0}
+    .lp-final .lp-lead {margin-left:auto; margin-right:auto}
+    .lp-final .btn-row {margin-top:28px; justify-content:center}
+    .lp-reviews-head {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:36px}
+    .lp-rating {display:flex; align-items:center; gap:10px; background:#fff; border-radius:999px; padding:12px 22px; box-shadow:0 8px 24px rgba(11,47,87,.1); color:#0b2f57; text-decoration:none; font-weight:600}
+    .lp-rating strong {font-size:1.6rem; font-family:"League Spartan", sans-serif}
+    .lp-rating-stars .icon, .lp-review-stars .icon {width:18px; height:18px; fill:#f4b400; stroke:#f4b400}
+    .lp-reviews {columns:3 320px; column-gap:24px}
+    .lp-review {break-inside:avoid; background:#fff; border-radius:16px; padding:26px; margin:0 0 24px; box-shadow:0 8px 24px rgba(11,47,87,.08); border-top:4px solid #1e8449}
+    .lp-review blockquote {margin:14px 0 20px; padding:0; border:0}
+    .lp-review blockquote p {margin:0; font-size:1rem; line-height:1.65; color:#1f2d3d}
+    .lp-review figcaption {display:flex; align-items:center; gap:12px}
+    .lp-review-avatar {width:42px; height:42px; border-radius:50%; background:#0b2f57; color:#fff; display:grid; place-items:center; font-weight:700; font-size:.9rem; flex:none}
+    .lp-review-name {display:block; font-weight:700; color:#0b2f57}
+    .lp-review-meta {display:block; font-size:.85rem; color:#4a5b6e}
+    .lp-reviews-more {margin:8px 0 0; color:#4a5b6e}
+    .lp-reviews-more a {font-weight:600; color:#1d5fa8}
+    .lp .site-footer .footer-cols {display:none !important}
+    .lp-local {background:#082340; color:rgba(255,255,255,.82); padding:64px 0 40px; border-top:1px solid rgba(255,255,255,.08)}
+    .lp-local-grid {display:grid; gap:40px}
+    @media (min-width:900px){ .lp-local-grid {grid-template-columns:1.4fr 1fr 1fr; gap:56px} }
+    .lp-local-logo {width:150px; height:auto; margin-bottom:18px}
+    .lp-local-title {color:#fff; font-size:1.35rem; margin:0 0 10px}
+    .lp-local p {margin:0; line-height:1.65}
+    .lp-local h3 {color:#fff; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; margin:6px 0 16px}
+    .lp-local-list, .lp-local-hours, .lp-local-towns ul {list-style:none; padding:0; margin:0}
+    .lp-local-list li {margin:0 0 14px}
+    .lp-local-list a {display:flex; gap:10px; color:#fff; text-decoration:none; line-height:1.5}
+    .lp-local-list .icon {width:18px; height:18px; flex:none; margin-top:3px; color:#4cc27a}
+    .lp-local-hours li {display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.1)}
+    .lp-local-hours li span:last-child {color:#fff}
+    .lp-local-btn {margin-top:22px}
+    .lp-local-towns {margin-top:44px; padding-top:28px; border-top:1px solid rgba(255,255,255,.1)}
+    .lp-local-towns ul {display:flex; flex-wrap:wrap; gap:10px}
+    .lp-local-towns a {display:inline-block; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.08); color:#fff; text-decoration:none; font-size:.9rem}
+    .lp-local-towns a:hover {background:rgba(255,255,255,.16)}
+    /* ---------- Premium motion layer (all of it switches off for reduced motion) ---------- */
+    .lp-reviews {columns:auto; display:grid; gap:24px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); align-items:stretch}
+    .lp-review {margin:0; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; transition:transform .45s var(--ease), box-shadow .45s var(--ease), margin-bottom .45s var(--ease)}
+    .lp-review::before {content:""; position:absolute; inset:0; z-index:-1; opacity:0; transition:opacity .4s; background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(30,132,73,.13), rgba(29,95,168,.06) 40%, transparent 70%)}
+    .lp-review figcaption {margin-top:auto}
+    .lp-review-text {position:relative; max-height:var(--clamp,8.3em); overflow:hidden; transition:max-height .5s var(--ease)}
+    .lp-review.is-long .lp-review-text::after {content:""; position:absolute; left:0; right:0; bottom:0; height:2.6em; background:linear-gradient(rgba(255,255,255,0),#fff); transition:opacity .35s}
+    .lp-review-more {display:none; align-self:flex-start; margin:-10px 0 16px; padding:0; border:0; background:none; color:#1d5fa8; font:inherit; font-size:.88rem; font-weight:600; cursor:pointer}
+    .lp-review.is-long .lp-review-more {display:inline-block}
+    .lp-review.is-open .lp-review-text {max-height:var(--full,40em)}
+    .lp-review.is-open .lp-review-text::after {opacity:0}
+    .lp-review.is-open {z-index:5; transform:translateY(-6px); box-shadow:0 26px 60px rgba(11,47,87,.22)}
+    @media (min-width:700px){ .lp-review.is-open {margin-bottom:calc(-1 * var(--extra,0px))} }
+    @media (hover:hover) and (pointer:fine){
+      .lp-review:hover {z-index:5; transform:translateY(-6px); box-shadow:0 26px 60px rgba(11,47,87,.22)}
+      .lp-review:hover::before {opacity:1}
+      .lp-review.is-long:hover .lp-review-text {max-height:var(--full,40em)}
+      .lp-review.is-long:hover .lp-review-text::after {opacity:0}
+      .lp-review.is-long:hover {margin-bottom:calc(-1 * var(--extra,0px))}
+      .lp-review.is-long:hover .lp-review-more {visibility:hidden}
+    }
+    .lp-review-stars .icon {transform:scale(0); transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+    .lp-review.is-in .lp-review-stars .icon, .no-motion .lp-review-stars .icon {transform:none}
+    .lp-review-stars .icon:nth-child(2){transition-delay:.08s} .lp-review-stars .icon:nth-child(3){transition-delay:.16s} .lp-review-stars .icon:nth-child(4){transition-delay:.24s} .lp-review-stars .icon:nth-child(5){transition-delay:.32s}
+    .lp-rating {position:relative; overflow:hidden}
+    .lp-rating::after {content:""; position:absolute; top:0; bottom:0; width:40%; left:-60%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent); animation:lp-shine 5s var(--ease) 1.5s infinite}
+    @keyframes lp-shine {0%,70%{left:-60%} 100%{left:130%}}
+
+
+    /* Hero: value highlight + soft moving glow */
+    .lp-hero {position:relative; overflow:hidden}
+    .lp-hero::before {content:""; position:absolute; width:720px; height:720px; right:-180px; top:-260px; border-radius:50%; background:radial-gradient(circle, rgba(30,132,73,.28), transparent 65%); animation:lp-glow 14s ease-in-out infinite alternate; pointer-events:none}
+    .lp-hero > .wrap {position:relative}
+    @keyframes lp-glow {to{transform:translate(-140px,120px) scale(1.15)}}
+    .lp-mark {position:relative; white-space:nowrap; color:#fff}
+    .lp-mark::after {content:""; position:absolute; left:0; right:0; bottom:.04em; height:.2em; background:#2fb36a; border-radius:4px; z-index:-1; transform-origin:left; animation:lp-mark .9s var(--ease) .5s both}
+    .intro .lp-mark::after {animation-delay:1.6s}
+    .lp-hero h1 {position:relative; z-index:0}
+    @keyframes lp-mark {from{transform:scaleX(0)}}
+
+    /* Who you will meet: photo and bio float in from opposite sides, photo drifts as you scroll */
+    .lp-owner {overflow:hidden}
+    .js .lp [data-reveal][data-from="left"] {transform:translateX(-64px)}
+    .js .lp [data-reveal][data-from="right"] {transform:translateX(64px)}
+    .js .lp [data-reveal][data-from].is-in {transform:none}
+    .lp [data-reveal][data-from] {transition-duration:.9s}
+    .lp-owner-media {position:relative; max-width:440px; margin:0 auto; width:100%}
+    .lp-parallax, .lp-float-badge {will-change:transform}
+    .lp-float-badge {position:absolute; right:-14px; bottom:44px; display:flex; flex-direction:column; align-items:flex-start; gap:2px; background:#fff; color:#0b2f57; border-radius:16px; padding:14px 18px; box-shadow:0 18px 44px rgba(11,47,87,.22); font-size:.85rem}
+    @media (max-width:520px){ .lp-float-badge {right:8px; bottom:20px} }
+    .lp-float-badge strong {font-family:"League Spartan",sans-serif; font-size:1.7rem; line-height:1}
+    .lp-float-stars .icon {width:15px; height:15px; fill:#f4b400; stroke:#f4b400}
+    .lp-float-badge > * {animation:none}
+    .lp-float-badge {animation:lp-bob 5s ease-in-out infinite}
+    @keyframes lp-bob {50%{translate:0 -8px}}
+    .lp-stats li {transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+    .lp-stats li:hover {transform:translateY(-3px); box-shadow:0 10px 24px rgba(11,47,87,.1)}
+
+    /* Smaller touches */
+    .lp-local-towns a {transition:background .25s, transform .25s var(--ease)}
+    .lp-local-towns a:hover {transform:translateY(-2px)}
+    .lp-final {position:relative; overflow:hidden}
+    .lp-final::before {content:""; position:absolute; width:600px; height:600px; left:-200px; bottom:-320px; border-radius:50%; background:radial-gradient(circle, rgba(30,132,73,.25), transparent 65%); animation:lp-glow 16s ease-in-out infinite alternate; pointer-events:none}
+    .lp-final > .wrap {position:relative}
+
+    @media (prefers-reduced-motion: reduce){
+      .js .lp [data-reveal][data-from] {transform:none}
+      .lp-hero::before, .lp-final::before, .lp-rating::after, .lp-float-badge, .lp-skel-bar, .lp-skel-grid span, .lp-mark::after {animation:none}
+      .lp-review-stars .icon {transform:none}
+    }
+    /* Cleanup page additions */
     .ticks--not .icon {color:#b3543f}
     .card--not {border-top:4px solid #b3543f}
     .hero .ticks {margin-top:22px}
+    .lp .hero {position:relative; overflow:hidden}
+    .lp .hero::before {content:""; position:absolute; width:720px; height:720px; right:-180px; top:-260px; border-radius:50%; background:radial-gradient(circle, rgba(30,132,73,.28), transparent 65%); animation:lp-glow 14s ease-in-out infinite alternate; pointer-events:none}
+    .lp .hero > .wrap {position:relative}
+    .lp .hero .lp-who {margin-bottom:18px}
+    .lp .card {transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+    @media (hover:hover) and (pointer:fine){ .lp .card:hover {transform:translateY(-4px); box-shadow:0 22px 50px rgba(11,47,87,.14)} }
+    .lp .steps li {transition:transform .35s var(--ease)}
+    .lp-final .lp-note {max-width:46em; margin:26px auto 0; font-size:.85rem; color:rgba(255,255,255,.6); line-height:1.6}
+    .lp-final .lp-note strong {color:rgba(255,255,255,.85)}
+    .lp-final .lp-note a {color:#fff}
+    @media (prefers-reduced-motion: reduce){ .lp .hero::before {animation:none} }
   </style>
 </head>
-<body>
+<body class="lp">
   <div class="intro-curtain" aria-hidden="true"><img src="/images/logo-reversed.png" width="297" height="150" alt="Infinite Accounting Services, Inc."></div>
   <!-- site-header:start -->
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -118,6 +270,10 @@
   <section class="hero hero--page hero--split on-dark" aria-labelledby="page-title">
     <div class="wrap">
       <div class="hero-media"><img src="/images/ai-receipts-and-invoices-800.webp" srcset="/images/ai-receipts-and-invoices-800.webp 800w, /images/ai-receipts-and-invoices-1600.webp 1600w" sizes="(min-width: 1024px) 520px, 100vw" width="1600" height="900" alt="Box of receipts beside a navy folder of invoices on a white desk" fetchpriority="high"></div>
+        <div class="lp-who">
+          <img class="lp-avatar" src="/images/photo-danielle-douglas-480.webp" width="480" height="600" alt="Danielle Douglas, President of Infinite Accounting Services">
+          <div><p class="lp-who-name">Danielle Douglas</p><p class="lp-who-role">President, Infinite Accounting Services</p><p class="lp-who-stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span>5.0 from 40 Google reviews</span></p></div>
+        </div>
       <span class="eyebrow">Bookkeeping Cleanup</span>
       <h1 id="page-title">Bookkeeping Cleanup &amp; QuickBooks Catch-Up</h1>
       <p class="answer"><strong>Behind on your books? Infinite Accounting Services, a bookkeeping and tax firm in Orland Park, Illinois, cleans up the books for established businesses across the United States.</strong> We work through the months that are behind or wrong, reconcile every account, and bring your books current — as one defined project with a clear start and finish.</p>
@@ -138,7 +294,7 @@
         </div>
       </div>
       <div>
-        <div class="card" data-reveal>
+        <div class="card" data-reveal data-from="right">
           <ul class="ticks"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Your books are months — or years — behind, and tax season is getting close</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Transactions sit uncategorized, or in the wrong categories, so your reports do not make sense</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Bank and credit card accounts have not been reconciled in months</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Business and personal spending are mixed together</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>You cannot trust your profit and loss statement, so you are making decisions without real numbers</span></li></ul>
         </div>
         <p class="lead" style="margin-top:24px" data-reveal>Each of these is fixable. It starts with a short review call.</p>
@@ -188,24 +344,77 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="owner-title">
+  <section class="section lp-owner" aria-labelledby="owner-title">
     <div class="wrap split split--reverse split--center">
       <div>
-        <span class="eyebrow" data-reveal>Meet the owner</span>
-        <h2 id="owner-title" class="rule" data-reveal>Who will look after your books?</h2>
-        <div class="prose" data-reveal style="margin-top:24px">
+        <span class="eyebrow" data-reveal data-from="right">Meet the owner</span>
+        <h2 id="owner-title" class="rule" data-reveal data-from="right" style="--i:1">Who will look after your books?</h2>
+        <div class="prose" data-reveal data-from="right" style="margin-top:24px;--i:2">
           <p>Danielle Douglas, MBA, is the President of Infinite Accounting Services, the bookkeeping and tax firm she founded in Orland Park, Illinois in 2018. She has more than 27 years of accounting and financial management experience. Infinite Accounting Services is a small, owner-run firm: when you call or text, you reach someone who knows your file, and your financial records stay within our firm.</p>
         </div>
+        <ul class="lp-stats" data-reveal data-from="right" style="--i:3">
+          <li><strong>27+</strong><span>years of experience</span></li>
+          <li><strong>2018</strong><span>serving clients since</span></li>
+          <li><strong>5.0</strong><span>stars on Google</span></li>
+        </ul>
       </div>
-      <div>
-        <figure class="portrait portrait--photo" data-reveal>
+      <div class="lp-owner-media" data-reveal data-from="left">
+        <div class="lp-parallax" data-parallax="0.06">
+        <figure class="portrait portrait--photo">
           <img src="/images/photo-danielle-douglas-800.webp" srcset="/images/photo-danielle-douglas-480.webp 480w, /images/photo-danielle-douglas-800.webp 800w, /images/photo-danielle-douglas-1200.webp 1200w" sizes="(min-width: 1024px) 440px, 100vw" width="1200" height="1500" alt="Danielle Douglas, MBA, President of Infinite Accounting Services" loading="lazy" decoding="async">
         </figure>
+        </div>
+        <div class="lp-float-badge" data-parallax="-0.1" aria-hidden="true"><strong>5.0</strong><span class="lp-float-stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><span>40 Google reviews</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section section--mist" aria-labelledby="faq-title">
+  <section class="section section--mist" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="lp-reviews-head" data-reveal>
+        <div>
+          <span class="eyebrow">Client reviews</span>
+          <h2 id="reviews-title" class="rule">What clients say about Danielle</h2>
+        </div>
+        <a class="lp-rating" href="https://www.google.com/maps/search/?api=1&amp;query=Infinite%20Accounting%20Services&amp;query_place_id=ChIJXeUzGc8ZDogR_gWHfIU-yYE" target="_blank" rel="noopener"><strong>5.0</strong><span class="lp-rating-stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><span>40 Google reviews</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+      <div class="lp-reviews">
+        <figure class="lp-review" data-reveal style="--i:0">
+          <div class="lp-review-stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+          <blockquote class="lp-review-text"><p>Danielle Douglas at Infinity Accounting handles all of our small business tax returns every year, and we’re grateful to have her in our corner. It’s a relief knowing we have someone we trust to take care of our taxes year after year. I’d highly recommend Danielle to any small business owner looking for an accountant they can count on.</p></blockquote>
+          <figcaption><span class="lp-review-avatar" aria-hidden="true">SM</span><span><span class="lp-review-name">Steven May Jr.</span><span class="lp-review-meta">Google review, December 2026</span></span></figcaption>
+        </figure>
+        <figure class="lp-review" data-reveal style="--i:1">
+          <div class="lp-review-stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+          <blockquote class="lp-review-text"><p>Danielle Douglas is amazing! She handled our corporate and personal tax returns, and went above and beyond. Communication was clear and turnaround was fast. If you are in need of a great local tax accountant, definitely go with Danielle!  I'm looking forward to working with her at Infinite Accounting Services again in the near future.</p></blockquote>
+          <figcaption><span class="lp-review-avatar" aria-hidden="true">KB</span><span><span class="lp-review-name">Katina Beals</span><span class="lp-review-meta">Google review, November 2026</span></span></figcaption>
+        </figure>
+        <figure class="lp-review" data-reveal style="--i:2">
+          <div class="lp-review-stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+          <blockquote class="lp-review-text"><p>I've been a client for over 5 years, and I am happy to have Infinite Accounting Services as part of my business team. Their services are valuable and top notch. I would recommend them to any entrepreneur looking to delegate accounting and booking.</p></blockquote>
+          <figcaption><span class="lp-review-avatar" aria-hidden="true">MD</span><span><span class="lp-review-name">Marelin Dost</span><span class="lp-review-meta">Google review, December 2026</span></span></figcaption>
+        </figure>
+        <figure class="lp-review" data-reveal style="--i:0">
+          <div class="lp-review-stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+          <blockquote class="lp-review-text"><p>I’ve had a great experience working with Danielle and the accounting team. They have been professional, knowledgeable, responsive, and attentive throughout the process. I appreciate their willingness to answer questions, provide guidance, and make the accounting process easier to navigate. Their commitment to customer service and attention to detail have made me feel confident that my financial needs are in good hands. I would definitely recommend their services to anyone looking for reliable and professional accounting support!</p></blockquote>
+          <figcaption><span class="lp-review-avatar" aria-hidden="true">EB</span><span><span class="lp-review-name">Emanuel B. Crosby</span><span class="lp-review-meta">Google review, December 2026</span></span></figcaption>
+        </figure>
+        <figure class="lp-review" data-reveal style="--i:1">
+          <div class="lp-review-stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+          <blockquote class="lp-review-text"><p>I found Danielle through a friend who owns the building she’s in. What a blessing I have received meeting Danielle, she has never let my wife and I down. Fast service and caring will keep us as a customer forever! Keep up the great work Danielle, I wish you the best ❤️</p></blockquote>
+          <figcaption><span class="lp-review-avatar" aria-hidden="true">FH</span><span><span class="lp-review-name">Frank Higgins</span><span class="lp-review-meta">Google review, December 2026</span></span></figcaption>
+        </figure>
+        <figure class="lp-review" data-reveal style="--i:2">
+          <div class="lp-review-stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+          <blockquote class="lp-review-text"><p>I have had the best experience using Infinite Accounting Services. They are professional and provide excellent customer service. I highly recommend! Thank you!</p></blockquote>
+          <figcaption><span class="lp-review-avatar" aria-hidden="true">SG</span><span><span class="lp-review-name">Stacey Gilmore</span><span class="lp-review-meta">Google review, December 2026</span></span></figcaption>
+        </figure>
+      </div>
+      <p class="lp-reviews-more" data-reveal>Recent reviews, word for word from our Google profile. <a href="https://www.google.com/maps/search/?api=1&amp;query=Infinite%20Accounting%20Services&amp;query_place_id=ChIJXeUzGc8ZDogR_gWHfIU-yYE" target="_blank" rel="noopener">Read all 40 on Google<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
     <div class="wrap split split--wide-right">
       <div class="sticky">
         <div class="section-head" data-reveal>
@@ -241,19 +450,50 @@
     </div>
   </section>
 
-  <section class="cta-final section--tint" aria-labelledby="cta-final-title">
+  <section class="lp-final on-dark" aria-labelledby="cta-final-title">
     <div class="wrap" data-reveal>
-      <h2 id="cta-final-title" class="rule">Ready to get your books in order?</h2>
-      <p class="lead" style="margin-top:20px">Book a 15–30 minute review call and we will look at where your books stand and what a cleanup would involve for your business.</p>
+      <h2 id="cta-final-title">Ready to get your books in order?</h2>
+      <p class="lp-lead">Book a 15–30 minute review call and we will look at where your books stand and what a cleanup would involve for your business.</p>
       <div class="btn-row">
         <a class="btn btn-contact" href="https://calendly.com/infiniteaccount/30_minute_call"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg>Book your review call</a>
       </div>
-      <p style="margin-top:18px">Or call or text <a href="tel:+17082323003">(708) 232-3003</a>.</p>
-      <p class="form-note" style="margin-top:28px">Please do not include Social Security numbers, account numbers, or tax documents in any website form. Sending a message does not create an accountant–client relationship and is not tax or accounting advice.</p>
-      <p class="form-note"><strong>Infinite Accounting Services Inc</strong> — 14475 John Humphrey Dr, Ste 150, Orland Park, IL 60462 — <a href="tel:+17082323003">(708) 232-3003</a> — <a href="mailto:danielle@infiniteaccountingservices.com">danielle@<wbr>infiniteaccountingservices.com</a></p>
+      <p class="lp-call">Or call or text <a href="tel:+17082323003">(708) 232-3003</a>.</p>
+      <p class="lp-note">Please do not include Social Security numbers, account numbers, or tax documents in any website form. Sending a message does not create an accountant–client relationship and is not tax or accounting advice.</p>
+      <p class="lp-note"><strong>Infinite Accounting Services Inc</strong> — 14475 John Humphrey Dr, Ste 150, Orland Park, IL 60462 — <a href="tel:+17082323003">(708) 232-3003</a> — <a href="mailto:danielle@infiniteaccountingservices.com">danielle@<wbr>infiniteaccountingservices.com</a></p>
     </div>
   </section>
 
+  <section class="lp-local on-dark" aria-labelledby="local-title">
+    <div class="wrap">
+      <div class="lp-local-grid">
+        <div>
+          <img class="lp-local-logo" src="/images/logo-reversed.png" width="297" height="150" alt="Infinite Accounting Services, Inc." loading="lazy">
+          <h2 id="local-title" class="lp-local-title">Bookkeeping cleanup in Orland Park, IL</h2>
+        </div>
+        <div>
+          <h3>Visit or call</h3>
+          <ul class="lp-local-list">
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Infinite%20Accounting%20Services%20Inc%2C%2014475%20John%20Humphrey%20Dr%2C%20Ste%20150%2C%20Orland%20Park%2C%20IL%2060462" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>14475 John Humphrey Dr, Ste 150<br>Orland Park, IL 60462</span><span class="sr-only"> (opens Google Maps)</span></a></li>
+            <li><a href="tel:+17082323003"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>(708) 232-3003, call or text</span></a></li>
+            <li><a href="mailto:danielle@infiniteaccountingservices.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>danielle@<wbr>infiniteaccountingservices.com</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Office hours</h3>
+          <ul class="lp-local-hours">
+            <li><span>Mon, Tue, Thu, Fri</span><span>9 am to 3 pm</span></li>
+            <li><span>Wednesday</span><span>By appointment</span></li>
+            <li><span>Sat and Sun</span><span>Closed</span></li>
+          </ul>
+          <a class="btn btn-contact lp-local-btn" href="https://calendly.com/infiniteaccount/30_minute_call"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Book your review call</a>
+        </div>
+      </div>
+      <div class="lp-local-towns">
+        <h3>Serving business owners in</h3>
+        <ul><li><a href="/service-areas/orland-park/">Orland Park, IL</a></li><li><a href="/service-areas/tinley-park/">Tinley Park, IL</a></li><li><a href="/service-areas/palos-heights/">Palos Heights, IL</a></li><li><a href="/service-areas/palos-hills/">Palos Hills, IL</a></li><li><a href="/service-areas/frankfort/">Frankfort, IL</a></li><li><a href="/service-areas/crestwood/">Crestwood, IL</a></li><li><a href="/service-areas/worth/">Worth, IL</a></li><li><a href="/service-areas/orland-hills/">Orland Hills, IL</a></li></ul>
+      </div>
+    </div>
+  </section>
   </main>
   <!-- site-footer:start -->
   <footer class="site-footer on-dark">
@@ -344,6 +584,56 @@
     /* This page sends every booking button straight to Danielle's Calendly, and the shared "Contact us" links to the contact page. */
     document.querySelectorAll('a[href="/book/"]').forEach(function(a){a.setAttribute('href','https://calendly.com/infiniteaccount/30_minute_call')});
     document.querySelectorAll('a[href="#contact"]').forEach(function(a){a.setAttribute('href','/contact/')});
+  </script>
+  <script>
+  /* Landing page motion: review spotlight and expand, scroll drift. Skipped for reduced motion. */
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) document.documentElement.classList.add("no-motion");
+    var cards = document.querySelectorAll(".lp-review");
+    function measure(){
+      cards.forEach(function(c){
+        var t = c.querySelector(".lp-review-text"), p = t.firstElementChild;
+        var lh = parseFloat(getComputedStyle(p).lineHeight) || 26;
+        var clamp = Math.round(lh * 5), full = p.scrollHeight;
+        c.style.setProperty("--clamp", clamp + "px");
+        c.style.setProperty("--full", full + "px");
+        c.style.setProperty("--extra", Math.max(0, full - clamp) + "px");
+        c.classList.toggle("is-long", full > clamp + 4);
+      });
+    }
+    cards.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "lp-review-more"; b.textContent = "Read more"; b.setAttribute("aria-expanded","false");
+      c.querySelector(".lp-review-text").after(b);
+      b.addEventListener("click", function(){
+        var open = c.classList.toggle("is-open");
+        b.textContent = open ? "Show less" : "Read more"; b.setAttribute("aria-expanded", String(open));
+      });
+      c.addEventListener("pointermove", function(e){
+        var r = c.getBoundingClientRect();
+        c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        c.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+    measure();
+    window.addEventListener("resize", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    if (reduce) return;
+    var items = [].slice.call(document.querySelectorAll("[data-parallax]")), ticking = false;
+    function drift(){
+      ticking = false;
+      var vh = window.innerHeight;
+      items.forEach(function(el){
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var off = (r.top + r.height / 2 - vh / 2) * parseFloat(el.getAttribute("data-parallax"));
+        el.style.transform = "translate3d(0," + off.toFixed(1) + "px,0)";
+      });
+    }
+    window.addEventListener("scroll", function(){ if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, {passive:true});
+    drift();
+  })();
   </script>
   <script src="/assets/site.js?v=2f4398dda9" defer></script>
 </body>
