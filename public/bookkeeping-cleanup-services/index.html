@@ -101,24 +101,19 @@
     .lp-local-towns a:hover {background:rgba(255,255,255,.16)}
     /* ---------- Premium motion layer (all of it switches off for reduced motion) ---------- */
     .lp-reviews {columns:auto; display:grid; gap:24px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); align-items:stretch}
-    .lp-review {margin:0; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; transition:transform .45s var(--ease), box-shadow .45s var(--ease), margin-bottom .45s var(--ease)}
+    .lp-review {margin:0; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
     .lp-review::before {content:""; position:absolute; inset:0; z-index:-1; opacity:0; transition:opacity .4s; background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(30,132,73,.13), rgba(29,95,168,.06) 40%, transparent 70%)}
     .lp-review figcaption {margin-top:auto}
-    .lp-review-text {position:relative; max-height:var(--clamp,8.3em); overflow:hidden; transition:max-height .5s var(--ease)}
+    .lp-review-text {position:relative; max-height:var(--clamp,8.3em); overflow:hidden; transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
     .lp-review.is-long .lp-review-text::after {content:""; position:absolute; left:0; right:0; bottom:0; height:2.6em; background:linear-gradient(rgba(255,255,255,0),#fff); transition:opacity .35s}
     .lp-review-more {display:none; align-self:flex-start; margin:-10px 0 16px; padding:0; border:0; background:none; color:#1d5fa8; font:inherit; font-size:.88rem; font-weight:600; cursor:pointer}
     .lp-review.is-long .lp-review-more {display:inline-block}
     .lp-review.is-open .lp-review-text {max-height:var(--full,40em)}
     .lp-review.is-open .lp-review-text::after {opacity:0}
-    .lp-review.is-open {z-index:5; transform:translateY(-6px); box-shadow:0 26px 60px rgba(11,47,87,.22)}
-    @media (min-width:700px){ .lp-review.is-open {margin-bottom:calc(-1 * var(--extra,0px))} }
+    .lp-review.is-open {z-index:5; box-shadow:0 26px 60px rgba(11,47,87,.18)}
     @media (hover:hover) and (pointer:fine){
-      .lp-review:hover {z-index:5; transform:translateY(-6px); box-shadow:0 26px 60px rgba(11,47,87,.22)}
+      .lp-review:hover {transform:translateY(-4px); box-shadow:0 22px 50px rgba(11,47,87,.16)}
       .lp-review:hover::before {opacity:1}
-      .lp-review.is-long:hover .lp-review-text {max-height:var(--full,40em)}
-      .lp-review.is-long:hover .lp-review-text::after {opacity:0}
-      .lp-review.is-long:hover {margin-bottom:calc(-1 * var(--extra,0px))}
-      .lp-review.is-long:hover .lp-review-more {visibility:hidden}
     }
     .lp-review-stars .icon {transform:scale(0); transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
     .lp-review.is-in .lp-review-stars .icon, .no-motion .lp-review-stars .icon {transform:none}
