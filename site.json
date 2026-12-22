@@ -54,9 +54,10 @@
     "embed_script": "https://assets.calendly.com/assets/external/widget.js",
     "pages": [
       "/book/",
-      "/services/bespoke-services/"
+      "/services/bespoke-services/",
+      "/bookkeeping-cleanup-services/"
     ],
-    "approved": "2026-11-05, at the operator's request after being told it is the agency owner's decision: first as a link on /bookkeeping-cleanup/ and /contact/, then as a booking page, /book/, with Danielle's Calendly shown in the page. Every Book a free call button on the site goes to /book/. tools/check.mjs allows the Calendly address and its embed script on these pages only; any other booking link or calendar still fails. The Bespoke Services page (/services/bespoke-services/, brought over from the operator's separate build on 2026-11-10) shows the same calendar in its booking section, loaded only when a visitor heads for it."
+    "approved": "2026-11-05, at the operator's request after being told it is the agency owner's decision: first as a link on /bookkeeping-cleanup/ and /contact/, then as a booking page, /book/, with Danielle's Calendly shown in the page. Every Book a free call button on the site goes to /book/. tools/check.mjs allows the Calendly address and its embed script on these pages only; any other booking link or calendar still fails. The Bespoke Services page (/services/bespoke-services/, brought over from the operator's separate build on 2026-11-10) shows the same calendar in its booking section, loaded only when a visitor heads for it. 2026-12-22: also linked from /bookkeeping-cleanup-services/ (Danielle's Google Ads cleanup page; her Dec 7 brief says every booking button goes to this Calendly link)."
   },
   "brand": {
     "colour_main": "#0B2F57",
@@ -256,5 +257,11 @@
         "text": null
       }
     ]
+  },
+  "exact_client_copy": {
+    "pages": [
+      "/bookkeeping-cleanup-services/"
+    ],
+    "approved": "2026-12-22. Danielle asked (Dec 7 and Dec 21 emails) for this page's copy to be published exactly as she wrote it, including her dashes, page title and meta description. tools/check.mjs skips the dash rule and the title length limit on these pages only. Every other check still applies."
   }
 }

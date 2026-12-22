@@ -56,6 +56,8 @@ const bookingAllowed = (href, page) =>
   (bookingLink.pages || []).includes(page);
 
 const DASHES = /[–—]/;
+// Pages whose copy the client asked to publish exactly as written (site.json exact_client_copy): no dash rule, no title length limit.
+const exactCopyPages = (site && site.exact_client_copy && site.exact_client_copy.pages) || [];
 const BOOKING_OR_PAYMENT = /(calendly|acuityscheduling|squareup|square\.site|setmore|\/widget\/booking|\/widget\/appointment|\/widget\/bookings|stripe\.com|paypal\.com|\/checkout)/i;
 const BLOCK = (name, html) => {
   const m = html.match(new RegExp(`<!-- site-${name}:start -->([\\s\\S]*?)<!-- site-${name}:end -->`));
@@ -76,7 +78,7 @@ for (const f of pages) {
 
   const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1];
   if (!title || !title.trim()) fail(where, 'no page title');
-  else if (title.trim().length > 60) fail(where, `page title is ${title.trim().length} characters, the limit is 60`);
+  else if (title.trim().length > 60 && !exactCopyPages.includes(urlPath(f))) fail(where, `page title is ${title.trim().length} characters, the limit is 60`);
 
   const desc = (html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) || [])[1];
   if (!desc) fail(where, 'no meta description');
@@ -88,7 +90,7 @@ for (const f of pages) {
   if (h1s !== 1) fail(where, `${h1s} main headings (h1), there must be exactly 1`);
 
   if (/<table[\s>]/i.test(html)) fail(where, 'contains a table. No tables anywhere: use cards or label and value pairs');
-  if (DASHES.test(html)) fail(where, 'contains an em dash or en dash. Use a period, comma or parentheses');
+  if (DASHES.test(html) && !exactCopyPages.includes(urlPath(f))) fail(where, 'contains an em dash or en dash. Use a period, comma or parentheses');
   if (/breadcrumb/i.test(html)) fail(where, 'contains a breadcrumb. The header menu is the only navigation');
 
   for (const m of html.matchAll(/\b(?:src|href|action)=["']([^"']+)["']/gi)) {
